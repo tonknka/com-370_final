@@ -1,0 +1,263 @@
+* {
+    /*this asterisk applies this to every element.*/
+    box-sizing: border-box;
+    /*makes it so elements resize to the dimensions theyre set instead of adding padding and border on top. its meant to stop overflow.*/
+
+}
+
+.description {
+    /*this is needed so the description changing fotns does not affect everyhing else*/
+    font-size: 25px;
+    font-style: italic;
+    max-width: 850px;
+    width: 850px;
+    height: 100px;
+    margin: auto;
+    line-height: 1.2;
+}
+
+body {
+    margin: 0;
+    /* Removes the browser's default outer spacing */
+    padding: 30px;
+    background: white;
+    color: #111111;
+    font-family: monospace;
+    transition: background 0.3s ease, color 0.3s ease;
+    /* transitions background n text colors when hovering */
+}
+
+h1,
+h2 {
+    font-family: Arial, sans-serif;
+    line-height: 1;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+h1 {
+    font-size: 50px;
+    height: 50px;
+    line-height: 50px;
+    margin-top: 0;
+    margin-bottom: 40px;
+}
+
+.description {
+    font-size: 25px;
+    font-style: italic;
+    max-width: 850px;
+    margin: auto;
+}
+
+.eras {
+    font-size: 30px;
+    margin: 0;
+    border-bottom: 3px solid black;
+    /* Adds the horizontal line underneath the heading */
+    padding-bottom: 5px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 95px;
+    /* makse space between the header and timeline */
+}
+
+
+/* EVERYTHING BELOW THIS IS THE TIMELINE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1 */
+
+
+.timeline {
+    width: 100%;
+}
+
+.years {
+    display: grid;
+    /*puts child elements into rows and columns*/
+    grid-template-columns: 135px repeat(8, 1fr);
+    /*this defines columns. thecolumns width is 135, theres 7 of them. fr is fraction, it measures how much space is taken up in the container. 1fr makes everything equal*/
+    text-align: center;
+    font-size: 18px;
+    font-style: italic;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/*LINES BETWEEN ROWS*/
+
+.years span:not(:first-child) {
+    /*This selects every span in .years, :not(:first-child) ignores the first child which is blank anyway*/
+    border-left: 1px solid #bdbdbd;
+    /* Adds a border to the LEFT side of every element to every date except the first empty column due to not first child.*/
+    padding-bottom: 5px;
+    position: relative;
+    /*this lets u move thigns without affecting the rest of the page using things like top, bottom, left whatever whatever u literally do it in the next element*/
+}
+
+/*makes em go all the way down*/
+.years span:not(:first-child)::after {
+    /*:after puts an pseudo element after content, in this case its empty, this is so it can be styled however u want. this is here cuz position absolute needs relative in the parent element.*/
+    content: "";
+    position: absolute;
+    /*position relative to parent element*/
+    border-left: 1px solid #bdbdbd;
+    height: 150px;
+    /*how low they go*/
+    left: -1px;
+    top: 100%;
+}
+
+
+/*FOR ERA ROWS*/
+.eralink {
+    display: grid;
+    grid-template-columns: 135px repeat(8, 1fr);
+    /* keeps the era names and bars aligned with the dates */
+    align-items: center;
+    height: 34px;
+    /*height of each era row */
+    text-decoration: none;
+    /*removes underline. might change dat*/
+    color: inherit;
+    /* makes links use the current body text color */
+    cursor: pointer;
+    /* changes mouse cursor when u hover */
+    transition: background-color 0.3s ease;
+}
+
+
+.eralink:hover {
+    background-color: #e5e5e5;
+}
+
+.eraname {
+    grid-column: 1;
+    /* puts era name in the first grid column */
+    font-size: 20px;
+    font-weight: normal;
+    width: 100%;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: normal;
+
+}
+
+/* Creates an underline beneath the era name */
+.eraname::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* makes underline appear when hovering over the era link */
+/* .eralink:hover .eraname::after { */
+/* opacity: 1; */
+/* } */
+
+
+/* TIMELINE BARS */
+.erabar {
+    height: 7px;
+    /* Controls the thickness of the timeline bars */
+    background: black;
+    transition: background 0.3s ease;
+    /* changes bar color when a theme is hovered overr*/
+}
+
+.earlybar {
+    grid-column: 2 / 6;
+    /*first number is where the bar starts, second is where it ends. so the bar starts at column 2, and ends at column 6,*/
+}
+
+.y2kbar {
+    grid-column: 4 / 7;
+}
+
+.minimalbar {
+    grid-column: 6 / 9;
+}
+
+.brutalbar {
+    grid-column: 7/ 10;
+}
+
+/*HOVER STATES*/
+
+/*----------------------90's----------------------*/
+
+body:has(.early:hover) {
+    /*has checks if the body has something, :hover checks if hovered over*/
+    color: rgb(255, 0, 8);
+}
+
+/*this and the body below are for making the image dissapear*/
+body::before {
+    content: "";
+    position: fixed;
+    /*keeps background in place*/
+    inset: 0;
+    /*sets all four sides of the element to zero, like t, l , r b. along with position this keeps things in place*/
+    background-image: url(images/space.png);
+    background-repeat: repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body:has(.early:hover)::before {
+    opacity: 1;
+}
+
+body:has(.early:hover) h1,
+body:has(.early:hover) h2,
+body:has(.early:hover) .description,
+body:has(.early:hover) .eras {
+    font-family: "Comic Relief", system-ui;
+    font-style: normal;
+}
+
+/* Change the text color */
+body:has(.early:hover) {
+    color: red;
+}
+
+/*underline*/
+body:has(.early:hover) .eras {
+    border-bottom-color: red;
+}
+
+/*timeline bars */
+body:has(.early:hover) .erabar {
+    background: red;
+}
+
+/*lines next to the years */
+body:has(.early:hover) .years span:not(:first-child) {
+    border-left-color: red;
+}
+
+/*lines that extend downward */
+body:has(.early:hover) .years span:not(:first-child)::after {
+    border-left-color: red;
+}
+
+/*----------------------MINIMAL----------------------*/
+
+body:has(.min:hover) h1,
+body:has(.min:hover) h2,
+body:has(.min:hover) .description,
+body:has(.min:hover) .eras {
+    font-family: helvetica;
+    font-style: normal;
+}
+
